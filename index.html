@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+⁶ html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -22,6 +22,9 @@
       --badge-sig-text: #F5CBA7;
       --badge-fav-bg: #7E3517;
       --badge-fav-text: #FFE6D5;
+      --veg-green: #2E6F40;
+      --veg-bg: #E7F4EB;
+      --veg-border: #B5D9BF;
       --whatsapp-green: #1FA855;
       --whatsapp-dark: #128C7E;
       --radius-lg: 16px;
@@ -291,6 +294,50 @@
       border-color: var(--hunter-primary);
     }
 
+    .nav-pill-veg {
+      background: var(--veg-bg);
+      border-color: var(--veg-border);
+      color: var(--veg-green);
+    }
+
+    .nav-pill-veg:hover,
+    .nav-pill-veg.active {
+      background: var(--veg-green);
+      border-color: var(--veg-green);
+      color: #FFFFFF;
+    }
+
+    /* ACTIVE FILTER BANNER */
+    .active-filter-notice {
+      display: none;
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      background: var(--veg-bg);
+      border: 1px solid var(--veg-border);
+      border-radius: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      color: var(--veg-green);
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .active-filter-notice.show {
+      display: flex;
+    }
+
+    .reset-filter-link {
+      background: none;
+      border: none;
+      color: var(--hunter-deep);
+      font-weight: 700;
+      text-decoration: underline;
+      font-size: 0.8rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     /* MENU SECTIONS (ACCORDION CARDS) */
     .menu-container {
       padding: 16px 14px;
@@ -441,6 +488,12 @@
       background: #E5EFE8;
       color: var(--hunter-primary);
       border: 1px solid #BDD1C3;
+    }
+
+    .badge-veg {
+      background: var(--veg-bg);
+      color: var(--veg-green);
+      border: 1px solid var(--veg-border);
     }
 
     .item-title {
@@ -863,7 +916,7 @@
   </header>
 
   <!-- GOLDEN TRIANGLE FOCUS ZONE -->
-  <section class="golden-triangle" aria-label="Chef's High-Altitude Signatures">
+  <section class="golden-triangle" id="goldenTriangle" aria-label="Chef's High-Altitude Signatures">
     <div class="gt-header">
       <h2 class="gt-title">✨ Hearthside Signatures</h2>
       <span class="gt-subtitle">Most-Loved Mountain Warmers</span>
@@ -906,6 +959,7 @@
     </div>
     <nav class="filter-pills" aria-label="Menu Categories">
       <button type="button" class="nav-pill active" data-filter="all">All Dishes</button>
+      <button type="button" class="nav-pill nav-pill-veg" data-filter="veg">🌿 Veg Only</button>
       <button type="button" class="nav-pill" data-filter="signature">⭐ Signatures</button>
       <button type="button" class="nav-pill" data-filter="sharing">🍲 Feast for 2</button>
       <a href="#sec-breakfast" class="nav-pill">Breakfast</a>
@@ -922,6 +976,11 @@
   </div>
 
   <main class="menu-container" id="menuRoot">
+
+    <div id="vegNotice" class="active-filter-notice">
+      <span>🌿 Showing <strong>Vegetarian Options Only</strong> (meat, seafood &amp; egg dishes hidden).</span>
+      <button type="button" class="reset-filter-link" onclick="resetToAll()">Show All</button>
+    </div>
 
     <!-- 1. BREAKFAST & MORNING HEARTH -->
     <section class="menu-section" id="sec-breakfast">
@@ -948,26 +1007,36 @@
           <p class="item-desc">Start your misty highland morning with orchard-fresh seasonal fruits and chilled juice, followed by warm toasted or herb-garlic bread with creamy butter and fruit preserves, farm eggs cooked your way, and sizzling chicken bacon or savory sausages.<span class="price-nested">2250</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
           <div class="badges-wrap">
             <span class="badge badge-favorite">🔥 Terrace Favorite</span>
+            <span class="badge badge-veg">🌿 Veg</span>
             <span class="badge badge-bundle">Individual Portion</span>
           </div>
           <h3 class="item-title">Steamed Lace String Hoppers</h3>
           <p class="item-desc">Delicate, pillowy steamed rice-flour nests served piping hot with your choice of comforting spiced potato curry or velvety golden dhal, accompanied by freshly grated coconut pol sampol.<span class="price-nested">800</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Rustic Griddle Pol Rotti</h3>
           <p class="item-desc">Warm, hand-patted coconut flatbreads toasted on an iron skillet until golden, paired with creamy slow-cooked dhal curry and fiery caramelized onion lunu miris.<span class="price-nested">700</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Traditional Ceylon Milk Rice (Kiribath)</h3>
           <p class="item-desc">Rich, comforting diamond-cut rice simmered in thick first-press coconut milk, served warm alongside smoky chili-and-onion katta sampol.<span class="price-nested">700</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Country Steamed White or Red Rice</h3>
           <p class="item-desc">Fluffy, steaming heirloom red or white rice paired with comforting home-style dhal curry or creamy hill-country potato curry.<span class="price-nested">700</span></p>
         </article>
@@ -1069,12 +1138,18 @@
           <p class="item-desc">A soothing, golden aromatic chicken broth swirled with delicate ribbons of farm egg, shredded chicken, and crisp spring scallions.<span class="price-nested">1000</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Caramelized Roasted Garlic Soup</h3>
           <p class="item-desc">Sweet, slow-roasted garlic cloves blended into a smooth, fragrant herb-and-potato velouté that warms you from the inside out.<span class="price-nested">800</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Nuwara Eliya Harvest Vegetable Soup</h3>
           <p class="item-desc">Locally-grown hill-country carrots, leeks, and garden beans simmered in a clear, herb-infused vegetable stock.<span class="price-nested">800</span></p>
         </article>
@@ -1094,7 +1169,10 @@
           <p class="item-desc">Crisp hill-station romaine leaves tossed in creamy Caesar dressing, topped with pan-seared chicken strips, toasted garlic croutons, and savory cheese.<span class="price-nested">1200</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Summer Glow Nuwara Eliya Mixed Vegetable Salad</h3>
           <p class="item-desc">A vibrant crunch of freshly harvested high-altitude vegetables from neighboring farms, dressed lightly in lemon and olive oil.<span class="price-nested">800</span></p>
         </article>
@@ -1133,7 +1211,10 @@
           <p class="item-desc">Al dente pasta tossed in a silky herb-and-butter cream reduction with sautéed chicken pieces and sweet highland leeks.<span class="price-nested">1200</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Classic Herb Creamy Pasta</h3>
           <p class="item-desc">Comforting pasta folded into a smooth, buttery white cream sauce accented with garlic, garden herbs, and black pepper.<span class="price-nested">900</span></p>
         </article>
@@ -1149,8 +1230,9 @@
           <p class="item-desc">Seasoned shredded chicken folded with creamy dressing and crisp lettuce between golden-toasted bread, served alongside a hot portion of crunchy French fries.<span class="price-nested">1190</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
           <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
             <span class="badge badge-bundle">Served with Golden Fries</span>
           </div>
           <h3 class="item-title">Melted Cheese &amp; Vine-Tomato Sandwich</h3>
@@ -1165,8 +1247,9 @@
           <p class="item-desc">Fluffy seasoned farm eggs and cracked pepper layered in warm toasted bread, served with a generous side of golden French fries.<span class="price-nested">990</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
           <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
             <span class="badge badge-bundle">250g Sharing Basket</span>
           </div>
           <h3 class="item-title">Basket of Crisp Upcountry French Fries</h3>
@@ -1216,8 +1299,9 @@
           <p class="item-desc">Slow-simmered roasted-spice chicken curry served with steaming mounds of rice and wholesome hill-station vegetable sides for two guests.<span class="price-nested">2300</span></p>
         </article>
 
-        <article class="menu-item" data-tags="sharing">
+        <article class="menu-item" data-tags="sharing veg">
           <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
             <span class="badge badge-bundle">Generous Feast for 2</span>
           </div>
           <h3 class="item-title">Nuwara Eliya Harvest Vegetable Rice &amp; Curry Feast</h3>
@@ -1292,8 +1376,9 @@
           <p class="item-desc">Light, fragrant rice wok-fried with fluffy golden egg ribbons, garlic, and finely julienned hill-country vegetables for two.<span class="price-nested">1600</span></p>
         </article>
 
-        <article class="menu-item" data-tags="sharing">
+        <article class="menu-item" data-tags="sharing veg">
           <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
             <span class="badge badge-bundle">Generous Platter for 2</span>
           </div>
           <h3 class="item-title">Highland Garden Vegetable Fried Rice</h3>
@@ -1402,7 +1487,10 @@
           <p class="item-desc">Warm chopped rotti griddled with scrambled farm eggs, sweet onions, green chilies, and crisp Nuwara Eliya carrots and leeks.<span class="price-nested">900</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Highland Harvest Vegetable Kottu</h3>
           <p class="item-desc">Freshly chopped flatbread stir-fried on the hot plate with locally-grown hill-country vegetables and fragrant curry spices.<span class="price-nested">700</span></p>
         </article>
@@ -1422,7 +1510,10 @@
           <p class="item-desc">Springy noodles wok-seared with tender chicken strips, farm egg, and crunchy mountain garden vegetables.<span class="price-nested">1050</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Glazed Highland Vegetable Chop Suey</h3>
           <p class="item-desc">A colorful medley of crisp Nuwara Eliya cauliflower, carrots, leeks, and beans simmered in a glossy, savory garlic-ginger gravy.<span class="price-nested">1000</span></p>
         </article>
@@ -1432,7 +1523,10 @@
           <p class="item-desc">Comforting wok-tossed noodles with fluffy scrambled eggs, spring onions, and julienned garden vegetables.<span class="price-nested">850</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Garden-Fresh Vegetable Noodles</h3>
           <p class="item-desc">Light and aromatic noodles tossed over high flame with crisp locally-harvested hill-country vegetables.<span class="price-nested">700</span></p>
         </article>
@@ -1480,17 +1574,26 @@
           <p class="item-desc">Three lace-edged plain hoppers and one warm bullseye egg hopper, served straight from the pan with sweet-and-spicy caramelized onion seeni sampol.<span class="price-nested">800</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Golden Crispy Dosa with Sambar &amp; Chutney</h3>
           <p class="item-desc">Fermented rice-and-lentil crepe griddled until paper-crisp, served with piping-hot spiced vegetable sambar and fresh coconut chutney.<span class="price-nested">700</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Warm Griddle Chapathi with Spiced Potato Masala</h3>
           <p class="item-desc">Soft whole-wheat flatbreads served off the skillet alongside a comforting, turmeric-spiced Nuwara Eliya potato masala.<span class="price-nested">700</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Traditional Steamed Pittu with Kiri Hodi</h3>
           <p class="item-desc">Fragrant steamed coconut-and-rice flour pittu served warm with a soothing, fenugreek-infused coconut milk kiri hodi.<span class="price-nested">650</span></p>
         </article>
@@ -1514,55 +1617,78 @@
       <div class="section-items">
         <div class="sub-group-label">Steaming Highland Cups</div>
 
-        <article class="menu-item highlight-box" data-tags="signature">
+        <article class="menu-item highlight-box" data-tags="signature veg">
           <div class="badges-wrap">
             <span class="badge badge-signature">⭐ Nuwara Eliya Essential</span>
+            <span class="badge badge-veg">🌿 Veg</span>
           </div>
           <h3 class="item-title">Cup of Velvety Ceylon Milk Tea</h3>
           <p class="item-desc">High-grown Nuwara Eliya black tea leaves steeped strong and whisked with steaming, frothy creamy milk.<span class="price-nested">200</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Cup of Rich Roasted Milk Coffee</h3>
           <p class="item-desc">Aromatic dark-roasted island coffee blended with piping-hot creamy milk for a cozy mountain pick-me-up.<span class="price-nested">250</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Cup of Pure Single-Origin Black Tea</h3>
           <p class="item-desc">Bright, floral, golden-liquor Nuwara Eliya estate black tea served steaming hot.<span class="price-nested">125</span></p>
         </article>
 
         <div class="sub-group-label">Freshly Pressed Orchard Juices</div>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
           <div class="badges-wrap">
             <span class="badge badge-favorite">🔥 Guest Favorite • Seasonal</span>
+            <span class="badge badge-veg">🌿 Veg</span>
           </div>
           <h3 class="item-title">Velvety Highland Avocado Nectar</h3>
           <p class="item-desc">Ripe, buttery seasonal hill-country avocados blended smooth and chilled.<span class="price-nested">790</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Sun-Ripened Golden Pineapple Juice</h3>
           <p class="item-desc">Freshly pressed sweet-and-tangy tropical pineapple bursting with vibrant island flavor.<span class="price-nested">790</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Chilled Red Watermelon Juice (Seasonal)</h3>
           <p class="item-desc">Crisp, naturally sweet seasonal watermelon pressed fresh to order.<span class="price-nested">690</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Orchard-Fresh Papaya Juice</h3>
           <p class="item-desc">Smooth, sun-sweetened island papaya blended into a refreshing tropical drink.<span class="price-nested">690</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Zesty Ceylon Garden Lime Cooler</h3>
           <p class="item-desc">Freshly squeezed aromatic island limes balanced with pure mountain water and a touch of sweetness.<span class="price-nested">690</span></p>
         </article>
 
-        <article class="menu-item">
+        <article class="menu-item" data-tags="veg">
+          <div class="badges-wrap">
+            <span class="badge badge-veg">🌿 Veg</span>
+          </div>
           <h3 class="item-title">Whole Golden King Coconut (Thambili)</h3>
           <p class="item-desc">Nature's purest hydrator—served fresh in the shell straight from the palm.<span class="price-nested">500</span></p>
         </article>
@@ -1650,14 +1776,13 @@
   <!-- INTERACTIVE FILTER, ACCORDION, SEARCH & WHATSAPP CART LOGIC -->
   <script>
     const WHATSAPP_NUMBER = '94771840842';
-    const cart = {}; // { dishTitle: { title, price, qty } }
+    const cart = {};
 
     function toggleSection(bannerEl) {
       const section = bannerEl.closest('.menu-section');
       section.classList.toggle('collapsed');
     }
 
-    // Initialize "+ Add to Order" buttons on every dish card & menu item
     function initOrderButtons() {
       const allDishNodes = document.querySelectorAll('.gt-card-body, .menu-item');
 
@@ -1837,13 +1962,27 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`, '_blank');
     }
 
-    // Live Search & Category Filter
+    // Live Search, Category & Vegetarian Filter
     const searchInput = document.getElementById('menuSearch');
     const filterButtons = document.querySelectorAll('.nav-pill[data-filter]');
     const sections = document.querySelectorAll('.menu-section');
+    const goldenTriangle = document.getElementById('goldenTriangle');
+    const vegNotice = document.getElementById('vegNotice');
+
+    let currentTag = 'all';
 
     function filterMenu(searchTerm, tagFilter) {
       const query = searchTerm.trim().toLowerCase();
+
+      // Hide non-veg Golden Triangle banner when Veg Only or search is active
+      if (tagFilter === 'veg' || query.length > 0) {
+        goldenTriangle.style.display = 'none';
+      } else {
+        goldenTriangle.style.display = '';
+      }
+
+      // Show or hide the Vegetarian active banner
+      vegNotice.classList.toggle('show', tagFilter === 'veg');
 
       sections.forEach(section => {
         const items = section.querySelectorAll('.menu-item');
@@ -1851,7 +1990,7 @@
 
         items.forEach(item => {
           const text = item.innerText.toLowerCase();
-          const tags = (item.getAttribute('data-tags') || '').toLowerCase();
+          const tags = (item.getAttribute('data-tags') || '').toLowerCase().split(/\s+/);
           const matchesSearch = !query || text.includes(query);
           const matchesTag = tagFilter === 'all' || tags.includes(tagFilter);
 
@@ -1862,6 +2001,25 @@
             item.style.display = 'none';
           }
         });
+
+        // Hide orphaned sub-group labels when none of their items are visible
+        const itemsWrap = section.querySelector('.section-items');
+        if (itemsWrap) {
+          const children = Array.from(itemsWrap.children);
+          children.forEach((child, idx) => {
+            if (child.classList.contains('sub-group-label')) {
+              let hasVisibleSibling = false;
+              for (let i = idx + 1; i < children.length; i++) {
+                if (children[i].classList.contains('sub-group-label')) break;
+                if (children[i].classList.contains('menu-item') && children[i].style.display !== 'none') {
+                  hasVisibleSibling = true;
+                  break;
+                }
+              }
+              child.style.display = hasVisibleSibling ? '' : 'none';
+            }
+          });
+        }
 
         if (visibleCount > 0) {
           section.style.display = '';
@@ -1874,7 +2032,13 @@
       });
     }
 
-    let currentTag = 'all';
+    function resetToAll() {
+      currentTag = 'all';
+      filterButtons.forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === 'all');
+      });
+      filterMenu(searchInput.value, currentTag);
+    }
 
     searchInput.addEventListener('input', (e) => {
       filterMenu(e.target.value, currentTag);
